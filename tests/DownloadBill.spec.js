@@ -21,7 +21,7 @@ test('Download Bill', async ({ page }) => {
     await page.getByRole('link', { name: 'MyRogers', exact: true }).click();
 
     console.log('Step 4: Entering email');
-    await page.locator('#ds-form-input-id-0').fill('smileloona@gmail.com');
+    await page.locator('#ds-form-input-id-0').fill('*******@gmail.com');
 
     console.log('Step 5: Clicking Continue');
     await page.getByRole('button', { name: 'Continue' }).click();
@@ -36,7 +36,7 @@ test('Download Bill', async ({ page }) => {
     console.log(await page.locator('body').innerText());
 
     console.log('Step 6: Entering password');
-    await page.getByRole('textbox', { name: 'Password' }).fill('Rogers@0123');
+    await page.getByRole('textbox', { name: 'Password' }).fill('*******');
 
     console.log('Step 7: Clicking Sign in');
     await page.getByRole('button', { name: 'Sign in' }).click();
