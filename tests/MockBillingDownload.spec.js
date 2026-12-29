@@ -166,3 +166,5 @@ test('Incorrect Password', async ({ page }) => {
     await loginPage.verifyAccountOverviewNotVisible();
 
 });
+
+// Practicing Git commit
