@@ -41,3 +41,5 @@ test('Download Bill', async ({ page }) => {
     console.log('Step 7: Clicking Sign in');
     await page.getByRole('button', { name: 'Sign in' }).click();
 });
+
+// Testing Git branch workflow
