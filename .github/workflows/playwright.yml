@@ -2,14 +2,14 @@ name: Playwright Tests
 
 on: 
   push:
-    brranches: [main]
+    branches: [main]
   pull_request:
     branches: [main]
 
 jobs:
   test:
     timeout-minutes: 60
-    runs-on: uduntu-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
