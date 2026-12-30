@@ -13,7 +13,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actoins/checkout@v4
+        uses: actions/checkout@v4
 
       - name: Setup Node.job
         uses: actions/setup-node@v4
