@@ -1,0 +1,39 @@
+name: Playwright Tests
+
+on: 
+  push:
+    brranches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: uduntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actoins/checkout@v4
+
+      - name: Setup Node.job
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+        
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps 
+
+      - name: Run Playwright tests 
+        run: npx playwright tests 
+
+      - name: Upload Playwright report 
+        if: always()
+        uses: actoins/upload-artifact@v4 
+        with:
+          name: playwright-report
+          path: paywright-report/
+          retentoin-days: 30
